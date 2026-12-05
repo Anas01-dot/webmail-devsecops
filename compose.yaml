@@ -1,0 +1,47 @@
+
+services:
+
+  database:
+    image: mariadb:11
+    container_name: webmail-database
+    restart: unless-stopped
+
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${MARIADB_DATABASE}
+      MARIADB_USER: ${MARIADB_USER}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+    networks:
+      - webmail-network
+
+  roundcube:
+    image: roundcube/roundcubemail:1.6-apache
+    container_name: webmail-app
+    restart: unless-stopped
+
+    depends_on:
+      - database
+
+    ports:
+      - "8080:80"
+
+    environment:
+      ROUNDCUBEMAIL_DB_TYPE: mysql
+      ROUNDCUBEMAIL_DB_HOST: database
+      ROUNDCUBEMAIL_DB_NAME: ${MARIADB_DATABASE}
+      ROUNDCUBEMAIL_DB_USER: ${MARIADB_USER}
+      ROUNDCUBEMAIL_DB_PASSWORD: ${MARIADB_PASSWORD}
+
+    networks:
+      - webmail-network
+
+volumes:
+  mariadb_data:
+
+networks:
+  webmail-network:
+    driver: bridge
