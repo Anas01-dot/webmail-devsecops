@@ -18,13 +18,21 @@ services:
     networks:
       - webmail-network
 
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
   roundcube:
     image: roundcube/roundcubemail:1.6-apache
     container_name: webmail-app
     restart: unless-stopped
 
     depends_on:
-      - database
+      database:
+        condition: service_healthy
 
     ports:
       - "8080:80"
@@ -45,3 +53,4 @@ volumes:
 networks:
   webmail-network:
     driver: bridge
+
