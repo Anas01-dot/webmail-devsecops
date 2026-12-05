@@ -1,0 +1,3 @@
+[submodule "app/roundcube"]
+	path = app/roundcube
+	url = https://github.com/roundcube/roundcubemail.git
