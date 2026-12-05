@@ -32,11 +32,37 @@ jobs:
           format: json
           output: trivy-results.json
           exit-code: '0'
+      - name: Scan Roundcube Docker image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          version: v0.77.0
+          scan-type: image
+          image-ref: roundcube/roundcubemail:1.6.22-apache
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          format: json
+          output: trivy-roundcube-image.json
+          exit-code: '0'
+
+      - name: Scan MariaDB Docker image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          version: v0.77.0
+          scan-type: image
+          image-ref: mariadb:11
+          scanners: vuln
+          severity: HIGH,CRITICAL
+          format: json
+          output: trivy-mariadb-image.json
+          exit-code: '0'
 
       - name: Upload Trivy report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: trivy-security-report
-          path: trivy-results.json
+          path: |
+            trivy-results.json
+            trivy-roundcube-image.json
+            trivy-mariadb-image.json
           if-no-files-found: warn
