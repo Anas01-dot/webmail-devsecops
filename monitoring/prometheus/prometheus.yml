@@ -16,7 +16,7 @@ scrape_configs:
       - targets: ["node-exporter:9100"]
   - job_name: docker-exporter
     static_configs:
-      - targets: ["docker-exporter-test:9713"]
+      - targets: ["docker-exporter:9713"]
   - job_name: blackbox-http
     metrics_path: /probe
     params:

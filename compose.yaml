@@ -116,7 +116,18 @@ services:
       - ./monitoring/blackbox/blackbox.yml:/etc/blackbox_exporter/config.yml:ro
     networks:
       - webmail-network
-
+  docker-exporter:
+    image: ghcr.io/dlepaux/docker-exporter:latest
+    container_name: docker-exporter
+    restart: unless-stopped
+    ports:
+      - "9713:9713"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    group_add:
+      - "1001"
+    networks:
+      - webmail-network
 
 volumes:
   mariadb_data:
