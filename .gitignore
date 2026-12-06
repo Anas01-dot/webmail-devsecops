@@ -1,5 +1,9 @@
 .env
 .env.*
 !.env.example
+
 # Security scan reports (generated locally)
-security/reports/*.json
+security/reports/
+
+# Temporary files
+*.log
