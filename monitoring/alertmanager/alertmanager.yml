@@ -1,0 +1,20 @@
+global:
+  resolve_timeout: 5m
+  smtp_smarthost: 'smtp.gmail.com:587'
+  smtp_from: 'anas.dhaha@polytechnicien.tn'
+  smtp_auth_username: 'anas.dhaha@polytechnicien.tn'
+  smtp_auth_password_file: '/etc/alertmanager/secrets/gmail_app_password'
+  smtp_require_tls: true
+
+route:
+  receiver: "email-receiver"
+  group_by: ["alertname"]
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 4h
+
+receivers:
+  - name: "email-receiver"
+    email_configs:
+      - to: 'anas.dhaha@polytechnicien.tn'
+        send_resolved: true
